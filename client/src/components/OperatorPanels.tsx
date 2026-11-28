@@ -11,6 +11,7 @@ import { SERVERS } from "@/lib/servers";
 import type { LiveStatus, UiSessionState } from "@/lib/useCloudXRSession";
 import type { DeviceInfo } from "@/lib/device";
 import { SCENE_ASSETS } from "@/lib/scene_assets";
+import { labCode, labUrl } from "@/lib/lab";
 
 // ─── Server slots ─────────────────────────────────────────────────────────
 
@@ -161,6 +162,38 @@ export function ServerSlots({
           </div>
         );
       })}
+      <LabSlot />
+    </div>
+  );
+}
+
+// An internal lab scene: shown only in a browser that was opened once with
+// `?lab=<code>` (lib/lab.ts). It runs on a lab box and opens as its own page.
+function LabSlot() {
+  const [code] = useState(() => labCode());
+  if (!code) return null;
+  return (
+    <div className="op-slot ready">
+      <div className="op-slot-media">
+        <div className="op-slot-media-empty">Lab scene</div>
+        <span className="op-slot-server">Lab · MuJoCo</span>
+      </div>
+      <div className="op-slot-body">
+        <div className="op-slot-status">
+          <span className="op-dot ready" />
+          Internal test
+        </div>
+        <h3>Franka arm — 3D teleop</h3>
+        <p>
+          The scene is drawn on the headset at its real size. It opens as its own page: press Enter there, then B for
+          Ready and A to take control.
+        </p>
+        <div className="op-slot-footer">
+          <a className="btn-primary" href={labUrl(code)} style={{ textDecoration: "none", display: "inline-block" }}>
+            Open
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
