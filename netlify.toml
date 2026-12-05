@@ -146,6 +146,13 @@
   to = "/sprint/"
   status = 301
 
+# Trailing-slash canonicalization for /news (canonical is /news/).
+# Static page at client/public/news/index.html; same defensive rule as /sprint.
+[[redirects]]
+  from = "/news"
+  to = "/news/"
+  status = 301
+
 # /what-we-do/thanks — explicit rewrite to thanks.html for the
 # what-we-do-inquiry form success page. Same pattern as /sprint/thanks.
 [[redirects]]
