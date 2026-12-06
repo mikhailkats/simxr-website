@@ -733,6 +733,8 @@
           </div>
           <form class="inquiry" name="asset-packs-inquiry" method="POST" action="/packs/thanks" data-netlify="true" data-netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="asset-packs-inquiry" />
+            <!-- Subject of the internal Netlify notification email. Only %{formName}, %{siteName}, %{submissionId} are interpolated. -->
+            <input type="hidden" name="subject" value="[SIM XR] BUSINESS INQUIRY: Asset Packs (%{submissionId})" />
             <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
             <div class="field">
               <label for="f-name">Name</label>
